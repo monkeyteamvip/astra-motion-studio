@@ -1,3 +1,5 @@
+![Astra Motion Studio](assets/banner.jpg)
+
 # Astra Motion Studio
 
 **A personal video studio powered by Codex and GPT-6.3 Astra: 13 core tools from the original list + 8 bonus tools.**
