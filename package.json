@@ -1,0 +1,28 @@
+{
+  "name": "astra-motion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Astra Motion Studio: 13 core + 8 bonus AI video, 3D and motion tools for Codex CLI and Claude Code",
+  "type": "module",
+  "scripts": {
+    "check": "bash scripts/setup.sh --check",
+    "setup": "bash scripts/setup.sh --install-js",
+    "skills": "bash scripts/setup.sh --install-skills",
+    "serve": "python3 -m http.server 8080",
+    "hyperframes:init": "npx hyperframes init my-video",
+    "remotion:create": "npx create-video@latest --skills"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/drei": "^10.7.9"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "license": "MIT"
+}
