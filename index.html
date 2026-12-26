@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Astra Motion Studio - 13 + 8 инструментов для видео, 3D и моушна в Codex</title>
-<meta name="description" content="Astra Motion Studio: 13 основных и 8 бонусных инструментов для видео, анимации, 3D-графики и спецэффектов в Codex CLI и Claude Code.">
+<title>Astra Motion Studio - 13 + 8 tools for video, 3D and motion in Codex</title>
+<meta name="description" content="Astra Motion Studio: 13 core and 8 bonus tools for video, animation, 3D graphics and visual effects in Codex CLI and Claude Code.">
 <meta property="og:title" content="Astra Motion Studio">
 <meta property="og:description" content="13 core + 8 bonus AI video, 3D and motion tools for Codex CLI.">
 <meta property="og:image" content="assets/og-cover.png">
@@ -22,16 +22,12 @@
     <span>ASTRA <b>MOTION STUDIO</b></span>
   </a>
   <nav class="nav">
-    <a href="#tools" data-i18n="nav_tools">Инструменты</a>
-    <a href="#workflow" data-i18n="nav_flow">Процесс</a>
-    <a href="#prompt" data-i18n="nav_prompt">Промпт</a>
-    <a href="#start" data-i18n="nav_start">Старт</a>
+    <a href="#tools">Tools</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#prompt">Prompt</a>
+    <a href="#start">Start</a>
   </nav>
   <div class="top-actions">
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="ru" class="active">RU</button>
-      <button type="button" data-lang="en">EN</button>
-    </div>
     <a class="btn btn-ghost" href="https://github.com/monkeyteamvip/astra-motion-studio" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
@@ -41,17 +37,17 @@
     <div class="hero-copy">
       <div class="eyebrow"><span class="dot"></span> <span>CODEX CLI · GPT-6.3 ASTRA · CLAUDE CODE</span></div>
       <h1><span class="grad">Astra Motion Studio</span></h1>
-      <p class="lead" data-i18n="lead">Личная видеостудия на агенте: 13 основных и 8 бонусных инструментов для видео, анимации, 3D-графики и спецэффектов. Передайте каталог в Codex - агент сам подберёт, установит и настроит нужные инструменты под задачу.</p>
+      <p class="lead">A personal video studio run by an agent: 13 core and 8 bonus tools for video, animation, 3D graphics and visual effects. Hand the catalog to Codex and the agent picks, installs and configures the right tools for the task.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#tools" data-i18n="cta_tools">Смотреть инструменты</a>
-        <button class="btn btn-outline" type="button" id="copy-prompt-hero" data-i18n="cta_prompt">Скопировать мастер-промпт</button>
-        <a class="btn btn-ghost" href="https://github.com/monkeyteamvip/astra-motion-studio" target="_blank" rel="noopener" data-i18n="cta_repo">Открыть репозиторий</a>
+        <a class="btn btn-primary" href="#tools">Browse tools</a>
+        <button class="btn btn-outline" type="button" id="copy-prompt-hero">Copy master prompt</button>
+        <a class="btn btn-ghost" href="https://github.com/monkeyteamvip/astra-motion-studio" target="_blank" rel="noopener">Open repository</a>
       </div>
       <div class="stats">
-        <div><b>13</b><span data-i18n="stat_core">основных инструментов</span></div>
-        <div><b>8</b><span data-i18n="stat_bonus">бонусных инструментов</span></div>
-        <div><b>6</b><span data-i18n="stat_skills">skills студии</span></div>
-        <div><b id="stat-links">0</b><span data-i18n="stat_links">проверенных ссылок</span></div>
+        <div><b>13</b><span>core tools</span></div>
+        <div><b>8</b><span>bonus tools</span></div>
+        <div><b>6</b><span>studio skills</span></div>
+        <div><b id="stat-links">0</b><span>verified links</span></div>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -77,52 +73,48 @@
 
   <section id="tools" class="section">
     <div class="section-head">
-      <h2 data-i18n="tools_title">Каталог инструментов</h2>
-      <p data-i18n="tools_sub">Все ссылки и команды установки проверены. Нажмите «Копировать», чтобы забрать команду.</p>
+      <h2>Tool catalog</h2>
+      <p>Every link and install command is verified. Press Copy to grab a command.</p>
     </div>
 
     <div class="controls">
       <label class="search">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="search" type="search" autocomplete="off" data-i18n-placeholder="search_ph" placeholder="Поиск: three, субтитры, audio...">
+        <input id="search" type="search" autocomplete="off" placeholder="Search: three, subtitles, audio...">
       </label>
       <div class="seg" id="tier-filter" role="group">
-        <button type="button" data-tier="all" class="active" data-i18n="tier_all">Все</button>
-        <button type="button" data-tier="core" data-i18n="tier_core">Основные · 13</button>
-        <button type="button" data-tier="bonus" data-i18n="tier_bonus">Бонус · 8</button>
+        <button type="button" data-tier="all" class="active">All</button>
+        <button type="button" data-tier="core">Core · 13</button>
+        <button type="button" data-tier="bonus">Bonus · 8</button>
       </div>
     </div>
     <div class="chips" id="cat-filter"></div>
     <div class="result-line"><span id="result-count"></span></div>
 
     <div class="cards" id="cards"></div>
-    <div class="empty hidden" id="empty" data-i18n="empty">Ничего не найдено. Попробуйте другой запрос.</div>
+    <div class="empty hidden" id="empty">Nothing found. Try another query.</div>
 
     <div class="also" id="also"></div>
   </section>
 
   <section id="workflow" class="section">
     <div class="section-head">
-      <h2 data-i18n="flow_title">Как работает студия</h2>
-      <p data-i18n="flow_sub">От идеи до готового MP4 - агент проходит весь путь и сам проверяет результат по кадрам.</p>
+      <h2>How the studio works</h2>
+      <p>From idea to final MP4 - the agent walks the whole path and checks the result frame by frame.</p>
     </div>
     <ol class="flow" id="flow"></ol>
   </section>
 
   <section id="prompt" class="section">
     <div class="section-head">
-      <h2 data-i18n="prompt_title">Мастер-промпт для Codex</h2>
-      <p data-i18n="prompt_sub">Откройте репозиторий в Codex CLI или Claude Code, вставьте промпт и допишите свою задачу.</p>
+      <h2>Master prompt for Codex</h2>
+      <p>Open the repository in Codex CLI or Claude Code, paste the prompt and add your task.</p>
     </div>
     <div class="prompt-box">
       <div class="prompt-bar">
         <span class="dots"><i></i><i></i><i></i></span>
         <span class="prompt-name">CODEX_PROMPT.md</span>
-        <div class="seg small" id="prompt-lang">
-          <button type="button" data-plang="ru" class="active">RU</button>
-          <button type="button" data-plang="en">EN</button>
-        </div>
-        <button type="button" class="btn btn-primary small-btn" id="copy-prompt" data-i18n="copy">Копировать</button>
+        <button type="button" class="btn btn-primary small-btn" id="copy-prompt">Copy</button>
       </div>
       <pre id="prompt-text"></pre>
     </div>
@@ -130,17 +122,17 @@
 
   <section id="start" class="section">
     <div class="section-head">
-      <h2 data-i18n="start_title">Быстрый старт</h2>
-      <p data-i18n="start_sub">Нужны Node.js 22.19+, FFmpeg, Python 3.9+ и Codex CLI.</p>
+      <h2>Quick start</h2>
+      <p>You need Node.js 22.19+, FFmpeg, Python 3.9+ and Codex CLI.</p>
     </div>
     <div class="code-box">
-      <button type="button" class="copy-mini" data-copy-target="start-code" data-i18n="copy">Копировать</button>
+      <button type="button" class="copy-mini" data-copy-target="start-code">Copy</button>
       <pre id="start-code">git clone https://github.com/monkeyteamvip/astra-motion-studio.git
 cd astra-motion-studio
 
-bash scripts/setup.sh --check           # проверка окружения, ничего не меняет
+bash scripts/setup.sh --check           # check the environment, read-only
 bash scripts/setup.sh --install-js      # three, gsap, motion, react-three-fiber, drei
-bash scripts/setup.sh --install-skills  # skills студии для Codex и Claude Code
+bash scripts/setup.sh --install-skills  # studio skills for Codex and Claude Code
 
 codex</pre>
     </div>
@@ -152,11 +144,11 @@ codex</pre>
   <div>
     <b>Astra Motion Studio</b> · <a href="https://github.com/monkeyteamvip/astra-motion-studio" target="_blank" rel="noopener">monkeyteamvip/astra-motion-studio</a>
   </div>
-  <div class="muted" data-i18n="footer">Основа - подборка «Astra Motion Studio» из Telegram-канала «КиберТопор». Инструменты принадлежат их авторам.</div>
+  <div class="muted">Based on the "Astra Motion Studio" list of 13 tools for Codex. Tools belong to their authors.</div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<noscript><p style="padding:20px">Enable JavaScript to browse the tool catalog. / Включите JavaScript, чтобы открыть каталог. <a href="catalog.json">catalog.json</a></p></noscript>
+<noscript><p style="padding:20px">Enable JavaScript to browse the tool catalog. <a href="catalog.json">catalog.json</a></p></noscript>
 <script src="assets/app.js"></script>
 </body>
 </html>

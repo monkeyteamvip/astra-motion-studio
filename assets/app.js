@@ -2,122 +2,60 @@
 (function () {
   "use strict";
 
-  var I18N = {
-    ru: {
-      nav_tools: "Инструменты", nav_flow: "Процесс", nav_prompt: "Промпт", nav_start: "Старт",
-      lead: "Личная видеостудия на агенте: 13 основных и 8 бонусных инструментов для видео, анимации, 3D-графики и спецэффектов. Передайте каталог в Codex - агент сам подберёт, установит и настроит нужные инструменты под задачу.",
-      cta_tools: "Смотреть инструменты", cta_prompt: "Скопировать мастер-промпт", cta_repo: "Открыть репозиторий",
-      stat_core: "основных инструментов", stat_bonus: "бонусных инструментов", stat_skills: "skills студии", stat_links: "проверенных ссылок",
-      tools_title: "Каталог инструментов", tools_sub: "Все ссылки и команды установки проверены. Нажмите «Копировать», чтобы забрать команду.",
-      search_ph: "Поиск: three, субтитры, audio...",
-      tier_all: "Все", tier_core: "Основные · 13", tier_bonus: "Бонус · 8",
-      cat_all: "Все категории",
-      empty: "Ничего не найдено. Попробуйте другой запрос.",
-      copy: "Копировать", copied: "Скопировано", copy_fail: "Не удалось скопировать",
-      core: "ОСНОВНОЙ", bonus: "БОНУС",
-      site: "Сайт", repo: "Репозиторий", builtin: "встроен в Codex, ставить не нужно",
-      found: "Показано", of: "из",
-      also_title: "Ещё пригодится",
-      flow_title: "Как работает студия", flow_sub: "От идеи до готового MP4 - агент проходит весь путь и сам проверяет результат по кадрам.",
-      prompt_title: "Мастер-промпт для Codex", prompt_sub: "Откройте репозиторий в Codex CLI или Claude Code, вставьте промпт и допишите свою задачу.",
-      start_title: "Быстрый старт", start_sub: "Нужны Node.js 22.19+, FFmpeg, Python 3.9+ и Codex CLI.",
-      footer: "Основа - подборка «Astra Motion Studio» из Telegram-канала «КиберТопор». Инструменты принадлежат их авторам.",
-      load_error: "Не удалось загрузить catalog.json."
-    },
-    en: {
-      nav_tools: "Tools", nav_flow: "Workflow", nav_prompt: "Prompt", nav_start: "Start",
-      lead: "A personal video studio run by an agent: 13 core and 8 bonus tools for video, animation, 3D graphics and visual effects. Hand the catalog to Codex and the agent picks, installs and configures the right tools for the task.",
-      cta_tools: "Browse tools", cta_prompt: "Copy master prompt", cta_repo: "Open repository",
-      stat_core: "core tools", stat_bonus: "bonus tools", stat_skills: "studio skills", stat_links: "verified links",
-      tools_title: "Tool catalog", tools_sub: "Every link and install command is verified. Press Copy to grab a command.",
-      search_ph: "Search: three, subtitles, audio...",
-      tier_all: "All", tier_core: "Core · 13", tier_bonus: "Bonus · 8",
-      cat_all: "All categories",
-      empty: "Nothing found. Try another query.",
-      copy: "Copy", copied: "Copied", copy_fail: "Copy failed",
-      core: "CORE", bonus: "BONUS",
-      site: "Website", repo: "Repository", builtin: "built into Codex, no install needed",
-      found: "Showing", of: "of",
-      also_title: "Also useful",
-      flow_title: "How the studio works", flow_sub: "From idea to final MP4 - the agent walks the whole path and checks the result frame by frame.",
-      prompt_title: "Master prompt for Codex", prompt_sub: "Open the repository in Codex CLI or Claude Code, paste the prompt and add your task.",
-      start_title: "Quick start", start_sub: "You need Node.js 22.19+, FFmpeg, Python 3.9+ and Codex CLI.",
-      footer: "Based on the \u00abAstra Motion Studio\u00bb list from the \u00abКиберТопор\u00bb Telegram channel. Tools belong to their authors.",
-      load_error: "Could not load catalog.json."
-    }
+  var T = {
+    cat_all: "All categories",
+    copy: "Copy", copied: "Copied", copy_fail: "Copy failed",
+    core: "CORE", bonus: "BONUS",
+    site: "Website", repo: "Repository", builtin: "built into Codex, no install needed",
+    found: "Showing", of: "of",
+    also_title: "Also useful",
+    load_error: "Could not load catalog.json."
   };
 
-  var FLOW = {
-    ru: [
-      ["Бриф", "Цель, формат 16:9 / 9:16 / 1:1, длительность, стиль, текст и звук."],
-      ["Выбор стека", "studio-orchestrator выбирает инструменты: HyperFrames, Remotion, Three.js и другие."],
-      ["Ассеты и сцена", "ImageGen, Blender MCP, GSAP, Motion, 3D-камеры и свет."],
-      ["Рендер и проверка", "Черновик, проверка кадров и звука, исправления."],
-      ["Постпродакшн", "Whisper - субтитры, FFmpeg - монтаж, сведение и экспорт MP4 или GIF."]
-    ],
-    en: [
-      ["Brief", "Goal, format 16:9 / 9:16 / 1:1, duration, style, text and audio."],
-      ["Stack", "studio-orchestrator picks the tools: HyperFrames, Remotion, Three.js and others."],
-      ["Assets & scene", "ImageGen, Blender MCP, GSAP, Motion, 3D cameras and lighting."],
-      ["Render & review", "Draft render, frame and audio check, fixes."],
-      ["Post-production", "Whisper for subtitles, FFmpeg for editing, mixing and MP4 or GIF export."]
-    ]
-  };
+  var FLOW = [
+    ["Brief", "Goal, format 16:9 / 9:16 / 1:1, duration, style, text and audio."],
+    ["Stack", "studio-orchestrator picks the tools: HyperFrames, Remotion, Three.js and others."],
+    ["Assets & scene", "ImageGen, Blender MCP, GSAP, Motion, 3D cameras and lighting."],
+    ["Render & review", "Draft render, frame and audio check, fixes."],
+    ["Post-production", "Whisper for subtitles, FFmpeg for editing, mixing and MP4 or GIF export."]
+  ];
 
   var FILES = [
-    ["README.md", { ru: "Полное описание студии, таблицы инструментов и быстрый старт.", en: "Full studio guide, tool tables and quick start." }],
-    ["AGENTS.md", { ru: "Правила студии для Codex и Claude Code.", en: "Studio rules for Codex and Claude Code." }],
-    ["CODEX_PROMPT.md", { ru: "Мастер-промпт на русском и английском.", en: "Master prompt in Russian and English." }],
-    ["catalog.json", { ru: "Каталог инструментов в JSON.", en: "Tool catalog in JSON." }],
-    ["skills/studio-orchestrator/SKILL.md", { ru: "Выбор стека под задачу.", en: "Picking the stack for a task." }],
-    ["skills/threejs-3d/SKILL.md", { ru: "3D-сцены и камера на Three.js.", en: "3D scenes and camera with Three.js." }],
-    ["skills/motion-gsap/SKILL.md", { ru: "Анимация на GSAP и Motion.", en: "Animation with GSAP and Motion." }],
-    ["skills/hyperframes-video/SKILL.md", { ru: "Видео на HTML в HyperFrames.", en: "HTML video with HyperFrames." }],
-    ["skills/remotion-video/SKILL.md", { ru: "Видео на React в Remotion.", en: "React video with Remotion." }],
-    ["skills/ffmpeg-whisper-postprod/SKILL.md", { ru: "Субтитры, монтаж и экспорт.", en: "Subtitles, editing and export." }],
-    ["examples/threejs-orbit.html", { ru: "Минимальная 3D-сцена (после npm install).", en: "Minimal 3D scene (after npm install)." }],
-    ["scripts/setup.sh", { ru: "Проверка окружения и установка.", en: "Environment check and setup." }]
+    ["README.md", "Full studio guide, tool tables and quick start."],
+    ["AGENTS.md", "Studio rules for Codex and Claude Code."],
+    ["CODEX_PROMPT.md", "Master prompt for Codex and Claude Code."],
+    ["catalog.json", "Tool catalog in JSON."],
+    ["skills/studio-orchestrator/SKILL.md", "Picking the stack for a task."],
+    ["skills/threejs-3d/SKILL.md", "3D scenes and camera with Three.js."],
+    ["skills/motion-gsap/SKILL.md", "Animation with GSAP and Motion."],
+    ["skills/hyperframes-video/SKILL.md", "HTML video with HyperFrames."],
+    ["skills/remotion-video/SKILL.md", "React video with Remotion."],
+    ["skills/ffmpeg-whisper-postprod/SKILL.md", "Subtitles, editing and export."],
+    ["examples/threejs-orbit.html", "Minimal 3D scene (after npm install)."],
+    ["scripts/setup.sh", "Environment check and setup."]
   ];
   var REPO = "https://github.com/monkeyteamvip/astra-motion-studio/blob/main/";
 
-  var PROMPTS = {
-    ru: [
-      "Ты - motion-студия Astra Motion Studio. Прочитай AGENTS.md, catalog.json и skills/studio-orchestrator/SKILL.md.",
-      "",
-      "Сделай так:",
-      "1. Запусти bash scripts/setup.sh --check и посмотри, что уже установлено.",
-      "2. По моей задаче выбери подходящие инструменты из каталога: 13 основных (Codex CLI, Codex Plugins, ImageGen, Three.js, Game Studio, Motion Design Skill, GSAP, Motion, HyperFrames, Remotion for Codex, Remotion, Whisper, FFmpeg) и 8 бонусных (React Three Fiber + Drei, Blender MCP, Theatre.js, dotLottie, Playwright, Demucs, Kokoro TTS, Manim).",
-      "3. Поставь только то, чего не хватает, командами из catalog.json. Ничего не публикуй и не отправляй.",
-      "4. Напиши короткую раскадровку с таймингами и покажи её мне, если задача творческая и допускает варианты.",
-      "5. Собери сцену, отрендери черновик, проверь кадры и звук, исправь ошибки и отрендери финал в out/.",
-      "6. В конце дай пути к файлам, длительность, разрешение и список использованных инструментов.",
-      "",
-      "Моя задача:",
-      "[ОПИШИ ЗДЕСЬ РОЛИК: что показать, формат 16:9 / 9:16 / 1:1, длительность, стиль, текст, музыка или голос]"
-    ].join("\n"),
-    en: [
-      "You are the Astra Motion Studio motion team. Read AGENTS.md, catalog.json and skills/studio-orchestrator/SKILL.md.",
-      "",
-      "Do this:",
-      "1. Run bash scripts/setup.sh --check and see what is already installed.",
-      "2. For my task, pick the right tools from the catalog: 13 core (Codex CLI, Codex Plugins, ImageGen, Three.js, Game Studio, Motion Design Skill, GSAP, Motion, HyperFrames, Remotion for Codex, Remotion, Whisper, FFmpeg) and 8 bonus (React Three Fiber + Drei, Blender MCP, Theatre.js, dotLottie, Playwright, Demucs, Kokoro TTS, Manim).",
-      "3. Install only what is missing, using the commands in catalog.json. Do not publish or send anything.",
-      "4. Write a short storyboard with timings and show it to me if the task is creative and open to options.",
-      "5. Build the scene, render a draft, check frames and audio, fix issues and render the final to out/.",
-      "6. At the end, give file paths, duration, resolution and the list of tools used.",
-      "",
-      "My task:",
-      "[DESCRIBE THE VIDEO HERE: what to show, format 16:9 / 9:16 / 1:1, duration, style, text, music or voice]"
-    ].join("\n")
-  };
+  var PROMPT = [
+    "You are the Astra Motion Studio motion team. Read AGENTS.md, catalog.json and skills/studio-orchestrator/SKILL.md.",
+    "",
+    "Do this:",
+    "1. Run bash scripts/setup.sh --check and see what is already installed.",
+    "2. For my task, pick the right tools from the catalog: 13 core (Codex CLI, Codex Plugins, ImageGen, Three.js, Game Studio, Motion Design Skill, GSAP, Motion, HyperFrames, Remotion for Codex, Remotion, Whisper, FFmpeg) and 8 bonus (React Three Fiber + Drei, Blender MCP, Theatre.js, dotLottie, Playwright, Demucs, Kokoro TTS, Manim).",
+    "3. Install only what is missing, using the commands in catalog.json. Do not publish or send anything.",
+    "4. Write a short storyboard with timings and show it to me if the task is creative and open to options.",
+    "5. Build the scene, render a draft, check frames and audio, fix issues and render the final to out/.",
+    "6. At the end, give file paths, duration, resolution and the list of tools used.",
+    "",
+    "My task:",
+    "[DESCRIBE THE VIDEO HERE: what to show, format 16:9 / 9:16 / 1:1, duration, style, text, music or voice]"
+  ].join("\n");
 
-  var state = { lang: "ru", tier: "all", cat: "all", q: "", plang: "ru", data: null };
-  try { var saved = localStorage.getItem("ams-lang"); if (saved === "en" || saved === "ru") state.lang = saved; } catch (e) {}
-  state.plang = state.lang;
+  var state = { tier: "all", cat: "all", q: "", data: null };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  function t(k) { return I18N[state.lang][k] || k; }
+  function t(k) { return T[k] || k; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   var toastTimer;
@@ -150,19 +88,14 @@
   }
 
   function applyStatic() {
-    document.documentElement.lang = state.lang;
-    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
-    $$("[data-i18n-placeholder]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-i18n-placeholder")); });
-    $$(".lang button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === state.lang); });
-    $$("#prompt-lang button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-plang") === state.plang); });
-    $("#prompt-text").textContent = PROMPTS[state.plang];
+    $("#prompt-text").textContent = PROMPT;
     renderFlow();
     renderFiles();
   }
 
   function catName(id) {
     var c = (state.data.categories || []).filter(function (x) { return x.id === id; })[0];
-    return c ? c[state.lang] : id;
+    return c ? c.name : id;
   }
 
   function renderChips() {
@@ -174,7 +107,7 @@
     if (state.cat !== "all" && !cats.some(function (c) { return c.id === state.cat; })) state.cat = "all";
     var html = '<button type="button" class="chip' + (state.cat === "all" ? " active" : "") + '" data-cat="all">' + esc(t("cat_all")) + "</button>";
     cats.forEach(function (c) {
-      html += '<button type="button" class="chip' + (state.cat === c.id ? " active" : "") + '" data-cat="' + esc(c.id) + '">' + esc(c[state.lang]) + "</button>";
+      html += '<button type="button" class="chip' + (state.cat === c.id ? " active" : "") + '" data-cat="' + esc(c.id) + '">' + esc(c.name) + "</button>";
     });
     $("#cat-filter").innerHTML = html;
   }
@@ -183,7 +116,7 @@
     if (state.tier !== "all" && tool.tier !== state.tier) return false;
     if (state.cat !== "all" && tool.category !== state.cat) return false;
     if (!state.q) return true;
-    var hay = [tool.name, tool.description_ru, tool.description_en, tool.install, (tool.install_alt || []).join(" "), (tool.tags || []).join(" "), catName(tool.category), tool.note_ru, tool.note_en].join(" ").toLowerCase();
+    var hay = [tool.name, tool.description, tool.install, (tool.install_alt || []).join(" "), (tool.tags || []).join(" "), catName(tool.category), tool.note].join(" ").toLowerCase();
     return state.q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
   }
 
@@ -196,8 +129,8 @@
     var tools = state.data.tools;
     var list = tools.filter(matches);
     var html = list.map(function (tool) {
-      var desc = state.lang === "ru" ? tool.description_ru : tool.description_en;
-      var note = state.lang === "ru" ? tool.note_ru : tool.note_en;
+      var desc = tool.description;
+      var note = tool.note;
       var links = [];
       if (tool.url) links.push('<a href="' + esc(tool.url) + '" target="_blank" rel="noopener">' + esc(t("site")) + " ↗</a>");
       if (tool.repo && tool.repo !== tool.url) links.push('<a href="' + esc(tool.repo) + '" target="_blank" rel="noopener">' + esc(t("repo")) + " ↗</a>");
@@ -223,17 +156,17 @@
     var items = state.data.also_useful || [];
     if (!items.length) { $("#also").innerHTML = ""; return; }
     $("#also").innerHTML = "<h3>" + esc(t("also_title")) + '</h3><div class="also-grid">' + items.map(function (x) {
-      return '<div class="also-item"><b><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a></b><p>' + esc(state.lang === "ru" ? x.why_ru : x.why_en) + "</p><code>" + esc(x.install) + "</code></div>";
+      return '<div class="also-item"><b><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a></b><p>' + esc(x.why) + "</p><code>" + esc(x.install) + "</code></div>";
     }).join("") + "</div>";
   }
 
   function renderFlow() {
-    $("#flow").innerHTML = FLOW[state.lang].map(function (s) { return "<li><b>" + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></li>"; }).join("");
+    $("#flow").innerHTML = FLOW.map(function (s) { return "<li><b>" + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></li>"; }).join("");
   }
 
   function renderFiles() {
     $("#files").innerHTML = FILES.map(function (f) {
-      return '<div class="file"><a href="' + REPO + f[0] + '" target="_blank" rel="noopener">' + esc(f[0]) + "</a><p>" + esc(f[1][state.lang]) + "</p></div>";
+      return '<div class="file"><a href="' + REPO + f[0] + '" target="_blank" rel="noopener">' + esc(f[0]) + "</a><p>" + esc(f[1]) + "</p></div>";
     }).join("");
   }
 
@@ -246,14 +179,6 @@
   }
 
   // events
-  $$(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.lang = b.getAttribute("data-lang");
-      state.plang = state.lang;
-      try { localStorage.setItem("ams-lang", state.lang); } catch (e) {}
-      renderAll();
-    });
-  });
   $$("#tier-filter button").forEach(function (b) {
     b.addEventListener("click", function () {
       state.tier = b.getAttribute("data-tier");
@@ -268,16 +193,13 @@
     renderChips(); renderCards();
   });
   $("#search").addEventListener("input", function (e) { state.q = e.target.value.trim().toLowerCase(); if (state.data) renderCards(); });
-  $$("#prompt-lang button").forEach(function (b) {
-    b.addEventListener("click", function () { state.plang = b.getAttribute("data-plang"); applyStatic(); });
-  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy], [data-copy-target], #copy-prompt, #copy-prompt-hero");
     if (!b) return;
     var text;
     if (b.hasAttribute("data-copy")) text = b.getAttribute("data-copy");
     else if (b.hasAttribute("data-copy-target")) text = $("#" + b.getAttribute("data-copy-target")).textContent;
-    else text = PROMPTS[b.id === "copy-prompt-hero" ? state.lang : state.plang];
+    else text = PROMPT;
     copyText(text).then(function () { toast(t("copied")); if (b.hasAttribute("data-copy") || b.classList.contains("copy-mini")) flash(b); }, function () { toast(t("copy_fail")); });
   });
 

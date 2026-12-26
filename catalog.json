@@ -2,47 +2,39 @@
   "name": "Astra Motion Studio",
   "version": "1.0.0",
   "verified_at": "2026-12-26",
-  "source": "Подборка «Astra Motion Studio» из Telegram-канала «КиберТопор» (15 декабря 2026): 13 инструментов для видео, анимации, 3D и спецэффектов в Codex на GPT-6.3 Astra.",
+  "source": "Based on the 'Astra Motion Studio' list published on December 15, 2026: 13 tools for video, animation, 3D and visual effects in Codex on GPT-6.3 Astra.",
   "categories": [
     {
       "id": "core",
-      "ru": "Основа студии",
-      "en": "Studio Core"
+      "name": "Studio Core"
     },
     {
       "id": "graphics",
-      "ru": "Графика и спецэффекты",
-      "en": "Graphics & VFX"
+      "name": "Graphics & VFX"
     },
     {
       "id": "motion",
-      "ru": "Анимация и моушн-дизайн",
-      "en": "Animation & Motion Design"
+      "name": "Animation & Motion Design"
     },
     {
       "id": "video",
-      "ru": "Видео и постпродакшн",
-      "en": "Video & Post-Production"
+      "name": "Video & Post-Production"
     },
     {
       "id": "bonus-3d",
-      "ru": "Бонус: 3D",
-      "en": "Bonus: 3D"
+      "name": "Bonus: 3D"
     },
     {
       "id": "bonus-motion",
-      "ru": "Бонус: моушн и захват",
-      "en": "Bonus: Motion & Capture"
+      "name": "Bonus: Motion & Capture"
     },
     {
       "id": "bonus-audio",
-      "ru": "Бонус: звук и голос",
-      "en": "Bonus: Audio & Voice"
+      "name": "Bonus: Audio & Voice"
     },
     {
       "id": "bonus-image",
-      "ru": "Бонус: изображения и графика",
-      "en": "Bonus: Images & Graphics"
+      "name": "Bonus: Images & Graphics"
     }
   ],
   "tools": [
@@ -52,16 +44,14 @@
       "name": "Codex CLI",
       "category": "core",
       "tier": "core",
-      "description_ru": "Центр управления всем процессом: агент в терминале, который сам подбирает, ставит и настраивает инструменты, пишет код сцен и запускает рендер.",
-      "description_en": "The control center: a terminal agent that picks, installs and configures the tools, writes scene code and runs renders.",
+      "description": "The control center: a terminal agent that picks, installs and configures the tools, writes scene code and runs renders.",
       "url": "https://github.com/openai/codex",
       "repo": "https://github.com/openai/codex",
       "install": "npm install -g @openai/codex",
       "install_alt": [
         "curl -fsSL https://chatgpt.com/codex/install.sh | sh"
       ],
-      "note_ru": "Официальный установщик и npm-пакет указаны в README openai/codex. npm-пакет @openai/codex, версия 0.180.0 на момент проверки.",
-      "note_en": "Both the standalone installer and the npm package are listed in the openai/codex README. npm package @openai/codex, version 0.180.0 at verification time.",
+      "note": "Both the standalone installer and the npm package are listed in the openai/codex README. npm package @openai/codex, version 0.180.0 at verification time.",
       "license": "Apache-2.0",
       "tags": [
         "agent",
@@ -76,16 +66,14 @@
       "name": "Codex Plugins",
       "category": "core",
       "tier": "core",
-      "description_ru": "Каталог расширений и инструментов для агента. Плагины объединяют skills и MCP-серверы; в Codex CLI каталог открывается командой /plugins.",
-      "description_en": "The catalog of extensions and tools for the agent. Plugins bundle skills and MCP servers; in Codex CLI the browser opens with /plugins.",
+      "description": "The catalog of extensions and tools for the agent. Plugins bundle skills and MCP servers; in Codex CLI the browser opens with /plugins.",
       "url": "https://developers.openai.com/codex/plugins",
       "repo": "https://github.com/openai/plugins",
       "install": "/plugins",
       "install_alt": [
         "codex plugin list"
       ],
-      "note_ru": "Официальный каталог плагинов лежит в репозитории openai/plugins (marketplace openai-curated). Оттуда ставятся Game Studio, HyperFrames и Remotion. В Codex CLI каталог открывается командой /plugins; список доступных плагинов показывает codex plugin list.",
-      "note_en": "The official plugin catalog lives in openai/plugins (marketplace openai-curated). Game Studio, HyperFrames and Remotion are installed from there. In Codex CLI the browser opens with /plugins; codex plugin list shows the available plugins.",
+      "note": "The official plugin catalog lives in openai/plugins (marketplace openai-curated). Game Studio, HyperFrames and Remotion are installed from there. In Codex CLI the browser opens with /plugins; codex plugin list shows the available plugins.",
       "license": "",
       "tags": [
         "plugins",
@@ -100,14 +88,12 @@
       "name": "ImageGen",
       "category": "graphics",
       "tier": "core",
-      "description_ru": "Генерация изображений, кадров, текстур и спрайтов. Системный skill imagegen встроен в Codex и использует встроенный инструмент image_gen.",
-      "description_en": "Generates images, frames, textures and sprites. The imagegen system skill ships with Codex and uses the built-in image_gen tool.",
+      "description": "Generates images, frames, textures and sprites. The imagegen system skill ships with Codex and uses the built-in image_gen tool.",
       "url": "https://github.com/openai/skills/blob/main/skills/.system/imagegen/SKILL.md",
       "repo": "https://github.com/openai/skills",
       "install": "built-in",
       "install_alt": [],
-      "note_ru": "Отдельно ставить не нужно: skill лежит в openai/skills в папке skills/.system/imagegen. Репозиторий openai/skills помечен как deprecated, актуальные примеры skills и плагинов - в openai/plugins.",
-      "note_en": "No separate install: the skill lives in openai/skills under skills/.system/imagegen. openai/skills is marked deprecated; current skill and plugin examples are in openai/plugins.",
+      "note": "No separate install: the skill lives in openai/skills under skills/.system/imagegen. openai/skills is marked deprecated; current skill and plugin examples are in openai/plugins.",
       "license": "",
       "tags": [
         "images",
@@ -122,14 +108,12 @@
       "name": "Three.js",
       "category": "graphics",
       "tier": "core",
-      "description_ru": "Создание 3D-сцен, визуальных эффектов, освещения и движения камеры в браузере на WebGL и WebGPU.",
-      "description_en": "Builds 3D scenes, visual effects, lighting and camera motion in the browser on WebGL and WebGPU.",
+      "description": "Builds 3D scenes, visual effects, lighting and camera motion in the browser on WebGL and WebGPU.",
       "url": "https://threejs.org/",
       "repo": "https://github.com/mrdoob/three.js",
       "install": "npm install three",
       "install_alt": [],
-      "note_ru": "npm-пакет three, версия 0.188.0 на момент проверки.",
-      "note_en": "npm package three, version 0.188.0 at verification time.",
+      "note": "npm package three, version 0.188.0 at verification time.",
       "license": "MIT",
       "tags": [
         "3d",
@@ -144,16 +128,14 @@
       "name": "Game Studio",
       "category": "graphics",
       "tier": "core",
-      "description_ru": "Интерактивные сцены, физика и визуальные эксперименты. Официальный плагин Codex для браузерных 2D и 3D проектов: Three.js, React Three Fiber, Phaser, Rapier, спрайты и glTF.",
-      "description_en": "Interactive scenes, physics and visual experiments. The official Codex plugin for browser 2D and 3D projects: Three.js, React Three Fiber, Phaser, Rapier, sprites and glTF.",
+      "description": "Interactive scenes, physics and visual experiments. The official Codex plugin for browser 2D and 3D projects: Three.js, React Three Fiber, Phaser, Rapier, sprites and glTF.",
       "url": "https://github.com/openai/plugins/tree/main/plugins/game-studio",
       "repo": "https://github.com/openai/plugins",
       "install": "/plugins",
       "install_alt": [
         "npx skills add openai/plugins"
       ],
-      "note_ru": "Плагин game-studio в openai/plugins, внутри 9 skills, включая sprite-pipeline, three-webgl-game и react-three-fiber-game.",
-      "note_en": "The game-studio plugin in openai/plugins, with 9 skills including sprite-pipeline, three-webgl-game and react-three-fiber-game.",
+      "note": "The game-studio plugin in openai/plugins, with 9 skills including sprite-pipeline, three-webgl-game and react-three-fiber-game.",
       "license": "MIT",
       "tags": [
         "plugin",
@@ -169,14 +151,12 @@
       "name": "Motion Design Skill",
       "category": "motion",
       "tier": "core",
-      "description_ru": "Профессиональные принципы создания анимации: тайминг, easing, хореография и 12 принципов Disney в адаптации для интерфейсов. Работает с CSS, GSAP, Motion, Lottie.",
-      "description_en": "Professional animation principles: timing, easing, choreography and Disney's 12 principles adapted for UI. Works with CSS, GSAP, Motion and Lottie.",
+      "description": "Professional animation principles: timing, easing, choreography and Disney's 12 principles adapted for UI. Works with CSS, GSAP, Motion and Lottie.",
       "url": "https://github.com/LottieFiles/motion-design-skill",
       "repo": "https://github.com/LottieFiles/motion-design-skill",
       "install": "npx skills add LottieFiles/motion-design-skill",
       "install_alt": [],
-      "note_ru": "Skill от LottieFiles, поддерживает Codex и Claude Code.",
-      "note_en": "A LottieFiles skill that supports Codex and Claude Code.",
+      "note": "A LottieFiles skill that supports Codex and Claude Code.",
       "license": "MIT",
       "tags": [
         "skill",
@@ -191,14 +171,12 @@
       "name": "GSAP",
       "category": "motion",
       "tier": "core",
-      "description_ru": "Сложные анимации, переходы и впечатляющие эффекты: таймлайны, easing, stagger, ScrollTrigger. Все плагины GSAP бесплатны.",
-      "description_en": "Complex animations, transitions and striking effects: timelines, easing, stagger, ScrollTrigger. Every GSAP plugin is free.",
+      "description": "Complex animations, transitions and striking effects: timelines, easing, stagger, ScrollTrigger. Every GSAP plugin is free.",
       "url": "https://gsap.com",
       "repo": "https://github.com/greensock/GSAP",
       "install": "npm install gsap",
       "install_alt": [],
-      "note_ru": "npm-пакет gsap, версия 3.15.1. HyperFrames строит анимации на GSAP.",
-      "note_en": "npm package gsap, version 3.15.1. HyperFrames builds its animations on GSAP.",
+      "note": "npm package gsap, version 3.15.1. HyperFrames builds its animations on GSAP.",
       "license": "GSAP Standard License",
       "tags": [
         "animation",
@@ -212,14 +190,12 @@
       "name": "Motion",
       "category": "motion",
       "tier": "core",
-      "description_ru": "Плавные движения интерфейсов и динамические переходы. Библиотека анимации для JavaScript и React (раньше Framer Motion).",
-      "description_en": "Smooth interface motion and dynamic transitions. An animation library for JavaScript and React (formerly Framer Motion).",
+      "description": "Smooth interface motion and dynamic transitions. An animation library for JavaScript and React (formerly Framer Motion).",
       "url": "https://motion.dev/",
       "repo": "https://github.com/motiondivision/motion",
       "install": "npm install motion",
       "install_alt": [],
-      "note_ru": "npm-пакет motion, версия 15.0.3.",
-      "note_en": "npm package motion, version 15.0.3.",
+      "note": "npm package motion, version 15.0.3.",
       "license": "MIT",
       "tags": [
         "animation",
@@ -234,8 +210,7 @@
       "name": "HyperFrames",
       "category": "video",
       "tier": "core",
-      "description_ru": "Создание видеороликов на основе HTML и эффекты под музыку: композиции HTML + CSS + GSAP, субтитры, озвучка, аудио-реактивная графика, рендер в MP4.",
-      "description_en": "Makes videos from HTML, with effects synced to music: HTML + CSS + GSAP compositions, captions, voiceovers, audio-reactive visuals, MP4 render.",
+      "description": "Makes videos from HTML, with effects synced to music: HTML + CSS + GSAP compositions, captions, voiceovers, audio-reactive visuals, MP4 render.",
       "url": "https://hyperframes.heygen.com",
       "repo": "https://github.com/heygen-com/hyperframes",
       "install": "npx hyperframes init my-video",
@@ -243,8 +218,7 @@
         "npx hyperframes skills update",
         "npx skills add heygen-com/hyperframes"
       ],
-      "note_ru": "Проект HeyGen. Для Codex есть официальный плагин hyperframes в openai/plugins. Нужны Node.js >= 22.19 и FFmpeg.",
-      "note_en": "A HeyGen project. Codex has an official hyperframes plugin in openai/plugins. Needs Node.js >= 22.19 and FFmpeg.",
+      "note": "A HeyGen project. Codex has an official hyperframes plugin in openai/plugins. Needs Node.js >= 22.19 and FFmpeg.",
       "license": "Apache-2.0",
       "tags": [
         "video",
@@ -260,8 +234,7 @@
       "name": "Remotion for Codex",
       "category": "video",
       "tier": "core",
-      "description_ru": "Инструменты и навыки для создания видео с помощью агента: официальные Agent Skills Remotion (создание, разметка, рендер, субтитры, 3D) и плагин Remotion для Codex.",
-      "description_en": "Tools and skills for making videos with an agent: the official Remotion Agent Skills (create, markup, render, captions, 3D) and the Remotion plugin for Codex.",
+      "description": "Tools and skills for making videos with an agent: the official Remotion Agent Skills (create, markup, render, captions, 3D) and the Remotion plugin for Codex.",
       "url": "https://www.remotion.dev/docs/ai/skills",
       "repo": "https://github.com/remotion-dev/skills",
       "install": "npx skills add remotion-dev/skills",
@@ -269,8 +242,7 @@
         "npx remotion skills add",
         "/plugins"
       ],
-      "note_ru": "Skills лежат в remotion-dev/skills. Плагин remotion в openai/plugins описан как @remotion/codex-plugin и содержит те же skills.",
-      "note_en": "The skills live in remotion-dev/skills. The remotion plugin in openai/plugins is described as @remotion/codex-plugin and bundles the same skills.",
+      "note": "The skills live in remotion-dev/skills. The remotion plugin in openai/plugins is described as @remotion/codex-plugin and bundles the same skills.",
       "license": "",
       "tags": [
         "skills",
@@ -285,16 +257,14 @@
       "name": "Remotion",
       "category": "video",
       "tier": "core",
-      "description_ru": "Программное создание и рендеринг видеороликов на React: композиции, кадры, аудио, субтитры, 3D через @remotion/three.",
-      "description_en": "Programmatic video creation and rendering with React: compositions, frames, audio, captions, 3D via @remotion/three.",
+      "description": "Programmatic video creation and rendering with React: compositions, frames, audio, captions, 3D via @remotion/three.",
       "url": "https://www.remotion.dev/",
       "repo": "https://github.com/remotion-dev/remotion",
       "install": "npx create-video@latest --skills",
       "install_alt": [
         "npm install remotion @remotion/cli"
       ],
-      "note_ru": "Версия 4.0.551. У Remotion своя лицензия: для частных лиц и небольших команд бесплатно, для компаний побольше нужна лицензия компании.",
-      "note_en": "Version 4.0.551. Remotion has its own license: free for individuals and small teams, larger companies need a company license.",
+      "note": "Version 4.0.551. Remotion has its own license: free for individuals and small teams, larger companies need a company license.",
       "license": "Remotion License",
       "tags": [
         "video",
@@ -308,16 +278,14 @@
       "name": "Whisper",
       "category": "video",
       "tier": "core",
-      "description_ru": "Автоматическая расшифровка речи и создание субтитров. Локальная модель распознавания речи от OpenAI.",
-      "description_en": "Automatic speech transcription and subtitles. OpenAI's local speech recognition model.",
+      "description": "Automatic speech transcription and subtitles. OpenAI's local speech recognition model.",
       "url": "https://github.com/openai/whisper",
       "repo": "https://github.com/openai/whisper",
       "install": "pip install -U openai-whisper",
       "install_alt": [
         "whisper audio.mp3 --model small --output_format srt"
       ],
-      "note_ru": "Нужен FFmpeg. Для точных таймкодов по словам есть faster-whisper (см. бонус).",
-      "note_en": "Requires FFmpeg. For precise word-level timestamps see faster-whisper (bonus).",
+      "note": "Requires FFmpeg. For precise word-level timestamps see faster-whisper (bonus).",
       "license": "MIT",
       "tags": [
         "speech",
@@ -331,8 +299,7 @@
       "name": "FFmpeg",
       "category": "video",
       "tier": "core",
-      "description_ru": "Монтаж, обработка, конвертация и экспорт видео: склейка, обрезка, звук, кодеки, GIF, изменение размера и частоты кадров.",
-      "description_en": "Editing, processing, conversion and export: concat, trim, audio, codecs, GIF, resizing and frame rate changes.",
+      "description": "Editing, processing, conversion and export: concat, trim, audio, codecs, GIF, resizing and frame rate changes.",
       "url": "https://ffmpeg.org/",
       "repo": "",
       "install": "brew install ffmpeg",
@@ -340,8 +307,7 @@
         "sudo apt install ffmpeg",
         "choco install ffmpeg"
       ],
-      "note_ru": "Нужен для Whisper, HyperFrames и Remotion.",
-      "note_en": "Required by Whisper, HyperFrames and Remotion.",
+      "note": "Required by Whisper, HyperFrames and Remotion.",
       "license": "LGPL/GPL",
       "tags": [
         "video",
@@ -355,16 +321,14 @@
       "name": "React Three Fiber + Drei",
       "category": "bonus-3d",
       "tier": "bonus",
-      "description_ru": "React-рендерер для Three.js и набор готовых помощников (камеры, окружение, текст, загрузка glTF). Нужен, чтобы собирать 3D-сцены внутри Remotion через @remotion/three.",
-      "description_en": "A React renderer for Three.js plus ready-made helpers (cameras, environment, text, glTF loading). Lets you build 3D scenes inside Remotion via @remotion/three.",
+      "description": "A React renderer for Three.js plus ready-made helpers (cameras, environment, text, glTF loading). Lets you build 3D scenes inside Remotion via @remotion/three.",
       "url": "https://github.com/pmndrs/react-three-fiber",
       "repo": "https://github.com/pmndrs/drei",
       "install": "npm install three @react-three/fiber @react-three/drei",
       "install_alt": [
         "npm install @remotion/three"
       ],
-      "note_ru": "Версии: fiber 9.8.2, drei 10.7.9, нужен React 19.",
-      "note_en": "Versions: fiber 9.8.2, drei 10.7.9, requires React 19.",
+      "note": "Versions: fiber 9.8.2, drei 10.7.9, requires React 19.",
       "license": "MIT",
       "tags": [
         "3d",
@@ -377,16 +341,14 @@
       "name": "Blender MCP (MCP for Blender)",
       "category": "bonus-3d",
       "tier": "bonus",
-      "description_ru": "Управление Blender из Codex или Claude Code через MCP: моделирование, материалы, свет, рендер и экспорт glTF для веб-сцен.",
-      "description_en": "Control Blender from Codex or Claude Code over MCP: modeling, materials, lighting, rendering and glTF export for web scenes.",
+      "description": "Control Blender from Codex or Claude Code over MCP: modeling, materials, lighting, rendering and glTF export for web scenes.",
       "url": "https://github.com/ahujasid/mcp-for-blender",
       "repo": "https://github.com/ahujasid/mcp-for-blender",
       "install": "codex mcp add blender -- uvx mcp-for-blender",
       "install_alt": [
         "uvx mcp-for-blender install-addon"
       ],
-      "note_ru": "Раньше проект назывался blender-mcp (ahujasid/blender-mcp), команда uvx blender-mcp продолжает работать. Нужны uv и Blender.",
-      "note_en": "Formerly blender-mcp (ahujasid/blender-mcp); uvx blender-mcp still works. Needs uv and Blender.",
+      "note": "Formerly blender-mcp (ahujasid/blender-mcp); uvx blender-mcp still works. Needs uv and Blender.",
       "license": "GPL-3.0",
       "tags": [
         "3d",
@@ -400,14 +362,12 @@
       "name": "Theatre.js",
       "category": "bonus-motion",
       "tier": "bonus",
-      "description_ru": "Редактор моушн-дизайна для веба: визуальный таймлайн с ключевыми кадрами для Three.js, DOM и любых JS-объектов. Удобно точно выставлять движение камеры.",
-      "description_en": "A motion design editor for the web: a visual keyframe timeline for Three.js, the DOM and any JS objects. Handy for precise camera moves.",
+      "description": "A motion design editor for the web: a visual keyframe timeline for Three.js, the DOM and any JS objects. Handy for precise camera moves.",
       "url": "https://www.theatrejs.com/",
       "repo": "https://github.com/theatre-js/theatre",
       "install": "npm install @theatre/core @theatre/studio",
       "install_alt": [],
-      "note_ru": "@theatre/core под Apache-2.0, редактор @theatre/studio под AGPL-3.0 (только для разработки).",
-      "note_en": "@theatre/core is Apache-2.0; the @theatre/studio editor is AGPL-3.0 (development only).",
+      "note": "@theatre/core is Apache-2.0; the @theatre/studio editor is AGPL-3.0 (development only).",
       "license": "Apache-2.0 / AGPL-3.0",
       "tags": [
         "motion",
@@ -421,14 +381,12 @@
       "name": "dotLottie",
       "category": "bonus-motion",
       "tier": "bonus",
-      "description_ru": "Быстрый плеер Lottie и .lottie анимаций из After Effects на Rust + WASM. Готовые векторные анимации, иконки и лоадеры в роликах и на сайтах.",
-      "description_en": "A fast Rust + WASM player for Lottie and .lottie animations from After Effects. Ready-made vector animations, icons and loaders for videos and sites.",
+      "description": "A fast Rust + WASM player for Lottie and .lottie animations from After Effects. Ready-made vector animations, icons and loaders for videos and sites.",
       "url": "https://github.com/LottieFiles/dotlottie-web",
       "repo": "https://github.com/LottieFiles/dotlottie-web",
       "install": "npm install @lottiefiles/dotlottie-web",
       "install_alt": [],
-      "note_ru": "Хорошо сочетается с Motion Design Skill от LottieFiles.",
-      "note_en": "Pairs well with the LottieFiles Motion Design Skill.",
+      "note": "Pairs well with the LottieFiles Motion Design Skill.",
       "license": "MIT",
       "tags": [
         "lottie",
@@ -441,14 +399,12 @@
       "name": "Playwright",
       "category": "bonus-motion",
       "tier": "bonus",
-      "description_ru": "Управление браузером из кода: покадровый захват HTML, canvas и WebGL-сцен, скриншоты для проверки, запись видео страницы и перевод кадров в MP4 через FFmpeg.",
-      "description_en": "Drives a browser from code: frame-by-frame capture of HTML, canvas and WebGL scenes, screenshots for review, page video recording, then frames to MP4 with FFmpeg.",
+      "description": "Drives a browser from code: frame-by-frame capture of HTML, canvas and WebGL scenes, screenshots for review, page video recording, then frames to MP4 with FFmpeg.",
       "url": "https://playwright.dev/",
       "repo": "https://github.com/microsoft/playwright",
       "install": "npm install -D playwright && npx playwright install chromium",
       "install_alt": [],
-      "note_ru": "Версия 1.66.1. Подходит для детерминированного рендера своих HTML-сцен.",
-      "note_en": "Version 1.66.1. Good for deterministic rendering of custom HTML scenes.",
+      "note": "Version 1.66.1. Good for deterministic rendering of custom HTML scenes.",
       "license": "Apache-2.0",
       "tags": [
         "capture",
@@ -462,16 +418,14 @@
       "name": "Demucs",
       "category": "bonus-audio",
       "tier": "bonus",
-      "description_ru": "Разделение трека на дорожки: вокал, барабаны, бас и остальное. Помогает чистить голос, делать караоке-версии и строить эффекты под бит.",
-      "description_en": "Splits a track into stems: vocals, drums, bass and other. Helps clean up voice, make karaoke versions and drive beat-synced effects.",
+      "description": "Splits a track into stems: vocals, drums, bass and other. Helps clean up voice, make karaoke versions and drive beat-synced effects.",
       "url": "https://github.com/adefossez/demucs",
       "repo": "https://github.com/adefossez/demucs",
       "install": "pip install -U demucs",
       "install_alt": [
         "demucs track.mp3"
       ],
-      "note_ru": "Старый репозиторий facebookresearch/demucs архивирован; официально поддерживаемая версия - adefossez/demucs.",
-      "note_en": "The old facebookresearch/demucs repo is archived; the officially maintained one is adefossez/demucs.",
+      "note": "The old facebookresearch/demucs repo is archived; the officially maintained one is adefossez/demucs.",
       "license": "MIT",
       "tags": [
         "audio",
@@ -485,16 +439,14 @@
       "name": "Kokoro TTS",
       "category": "bonus-audio",
       "tier": "bonus",
-      "description_ru": "Локальная озвучка текста (TTS) на модели Kokoro-82M: закадровый голос для роликов без облачных сервисов.",
-      "description_en": "Local text-to-speech with the Kokoro-82M model: voiceovers for videos without cloud services.",
+      "description": "Local text-to-speech with the Kokoro-82M model: voiceovers for videos without cloud services.",
       "url": "https://github.com/hexgrad/kokoro",
       "repo": "https://github.com/hexgrad/kokoro",
       "install": "pip install \"kokoro>=0.9.4\" soundfile",
       "install_alt": [
         "npm install kokoro-js"
       ],
-      "note_ru": "Для части языков нужен espeak-ng. Есть JS-вариант kokoro-js.",
-      "note_en": "Some languages need espeak-ng. A JS variant, kokoro-js, exists.",
+      "note": "Some languages need espeak-ng. A JS variant, kokoro-js, exists.",
       "license": "Apache-2.0",
       "tags": [
         "tts",
@@ -507,14 +459,12 @@
       "name": "Manim Community",
       "category": "bonus-image",
       "tier": "bonus",
-      "description_ru": "Программные математические анимации и объясняющая графика: графики, формулы, схемы, которые агент описывает кодом на Python.",
-      "description_en": "Programmatic math animations and explanatory graphics: charts, formulas and diagrams the agent describes in Python code.",
+      "description": "Programmatic math animations and explanatory graphics: charts, formulas and diagrams the agent describes in Python code.",
       "url": "https://www.manim.community/",
       "repo": "https://github.com/ManimCommunity/manim",
       "install": "pip install manim",
       "install_alt": [],
-      "note_ru": "Версия 0.22.1. Нужны FFmpeg и системные библиотеки для рендера.",
-      "note_en": "Version 0.22.1. Needs FFmpeg and system rendering libraries.",
+      "note": "Version 0.22.1. Needs FFmpeg and system rendering libraries.",
       "license": "MIT",
       "tags": [
         "animation",
@@ -529,29 +479,25 @@
       "name": "Sharp",
       "url": "https://sharp.pixelplumbing.com/",
       "install": "npm install sharp",
-      "why_ru": "Быстрая обработка изображений в Node.js: ресайз, кроп, конвертация и превью для кадров и текстур.",
-      "why_en": "Fast image processing in Node.js: resize, crop, convert and thumbnails for frames and textures."
+      "why": "Fast image processing in Node.js: resize, crop, convert and thumbnails for frames and textures."
     },
     {
       "name": "faster-whisper",
       "url": "https://github.com/SYSTRAN/faster-whisper",
       "install": "pip install faster-whisper",
-      "why_ru": "Быстрая расшифровка Whisper на CTranslate2, удобно для длинных записей.",
-      "why_en": "Faster Whisper transcription on CTranslate2, handy for long recordings."
+      "why": "Faster Whisper transcription on CTranslate2, handy for long recordings."
     },
     {
       "name": "Creative Production (Codex plugin)",
       "url": "https://github.com/openai/plugins/tree/main/plugins/creative-production",
       "install": "/plugins",
-      "why_ru": "Официальный плагин Codex для концептов, мудбордов и визуалов кампаний.",
-      "why_en": "Official Codex plugin for concepts, mood boards and campaign visuals."
+      "why": "Official Codex plugin for concepts, mood boards and campaign visuals."
     },
     {
       "name": "skills CLI",
       "url": "https://github.com/vercel-labs/skills",
       "install": "npx skills add <owner>/<repo>",
-      "why_ru": "Ставит agent skills в Codex, Claude Code и другие агенты.",
-      "why_en": "Installs agent skills into Codex, Claude Code and other agents."
+      "why": "Installs agent skills into Codex, Claude Code and other agents."
     }
   ]
 }
